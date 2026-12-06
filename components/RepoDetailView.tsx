@@ -21,10 +21,8 @@ import {
 
 import type { ApiErrorResponse, RepoDetail } from "@/types/repo";
 import {
-  REPO_CATEGORY_GROUPS,
   CATEGORY_GROUPS_LIST,
   getCategoriesByGroup,
-  getCategoryGroup,
   type RepoCategoryGroup,
 } from "@/src/lib/repo-categories";
 
@@ -33,12 +31,6 @@ import { TagList } from "./TagList";
 
 type RepoDetailViewProps = {
   repoId: string;
-};
-
-const metricIcons: Record<string, typeof StarIcon> = {
-  Stars: StarIcon,
-  Forks: GitForkIcon,
-  "Open Issues": CircleIcon,
 };
 
 function getErrorMessage(payload: ApiErrorResponse | null) {
