@@ -3,9 +3,8 @@ import { z } from "zod";
 
 import prisma from "@/src/lib/prisma";
 import {
-  REPO_CATEGORY_GROUPS,
-  getCategoryGroup,
-  type RepoCategoryGroup,
+  CATEGORY_GROUPS_LIST,
+  getCategoriesByGroup,
 } from "@/src/lib/repo-categories";
 
 type RouteContext = {
@@ -36,12 +35,9 @@ export async function GET(_request: Request, context: RouteContext) {
 }
 
 const updateRepoSchema = z.object({
-  categoryGroup: z.enum(
-    Object.keys(REPO_CATEGORY_GROUPS) as [RepoCategoryGroup, ...RepoCategoryGroup[]],
-    { message: "无效的分类组" },
-  ),
+  categoryGroup: z.enum(CATEGORY_GROUPS_LIST, { message: "无效的分类组" }),
   category: z.string().min(1, "分类不能为空"),
-  tags: z.array(z.string()).min(0),
+  tags: z.array(z.string()),
 });
 
 export async function PATCH(request: Request, context: RouteContext) {
@@ -71,9 +67,7 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
 
   const { categoryGroup, category, tags } = parsed.data;
-  const expectedGroup = getCategoryGroup(category);
-
-  if (categoryGroup !== expectedGroup) {
+  if (!getCategoriesByGroup(categoryGroup).includes(category)) {
     return NextResponse.json(
       { error: `分类「${category}」不属于「${categoryGroup}」组` },
       { status: 400 },

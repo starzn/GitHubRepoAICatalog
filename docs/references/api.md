@@ -4,20 +4,18 @@
 
 ## 1. 接口清单
 
-当前共有 3 个核心接口：
-
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | `POST` | `/api/repos/analyze` | 分析 GitHub 仓库并写入数据库 |
 | `GET` | `/api/repos` | 获取仓库列表，支持分类和关键词筛选 |
 | `GET` | `/api/repos/:id` | 获取单个仓库详情 |
+| `PATCH` | `/api/repos/:id` | 更新仓库的分组、分类和标签 |
 
 ## 2. 通用说明
 
 ### 2.1 Content-Type
 
-- `POST /api/repos/analyze`
-  - 请求体必须是 JSON
+`POST /api/repos/analyze` 和 `PATCH /api/repos/:id` 使用 JSON 请求体，请设置 `Content-Type: application/json`。
 
 ### 2.2 成功响应
 
@@ -30,7 +28,7 @@
 }
 ```
 
-列表和详情接口当前直接返回 JSON 数据对象。
+列表接口直接返回列表对象。详情接口的 GET 和 PATCH 均直接返回仓库详情对象。
 
 ### 2.3 错误响应
 
@@ -49,8 +47,7 @@
 }
 ```
 
-- `GET /api/repos/:id`
-  - 未命中时当前返回：
+- `GET /api/repos/:id` 和 `PATCH /api/repos/:id` 以 `error` 字符串说明错误。例如，仓库不存在时均返回 HTTP 404。
 
 ```json
 {
@@ -342,6 +339,32 @@ GET /api/repos?group=技术开发&category=开发工具&keyword=React
 ```text
 404 Not Found
 ```
+
+### 5.5 `PATCH /api/repos/:id`
+
+按仓库主键更新分组、分类和标签。每次请求都必须包含以下三个字段。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `categoryGroup` | `string` | 从预定义分组中选择 |
+| `category` | `string` | 必须属于所选分组的候选分类，包括选择「其他」分组时。可用组合见[分类定义](../../src/lib/repo-categories.ts)。 |
+| `tags` | `string[]` | 整体替换原标签，传 `[]` 即可清空 |
+
+例如，要将仓库归入「技术开发」下的「开发工具」，并将标签替换为「构建」和「调试」，可发送以下请求体。
+
+```json
+{
+  "categoryGroup": "技术开发",
+  "category": "开发工具",
+  "tags": ["构建", "调试"]
+}
+```
+
+| 状态码 | 响应 |
+|---|---|
+| `200` | 更新后的完整仓库详情，字段与本节 GET 响应相同 |
+| `400` | `{"error":"…"}`。请求体不是合法 JSON、缺少必填字段、字段类型错误、分组未知或分类不属于所选分组 |
+| `404` | `{"error":"仓库不存在"}` |
 
 ## 6. 业务错误码
 

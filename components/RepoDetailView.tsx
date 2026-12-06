@@ -340,7 +340,11 @@ export function RepoDetailView({ repoId }: RepoDetailViewProps) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-3">
           {editing ? (
-            <div className="flex flex-wrap items-center gap-2">
+            <fieldset
+              aria-label="仓库分类"
+              disabled={saving}
+              className="flex flex-wrap items-center gap-2 disabled:opacity-50"
+            >
               <EditDropdown
                 value={editGroup}
                 options={CATEGORY_GROUPS_LIST}
@@ -360,7 +364,7 @@ export function RepoDetailView({ repoId }: RepoDetailViewProps) {
                 placeholder="选择分类"
                 onChange={setEditCategory}
               />
-            </div>
+            </fieldset>
           ) : (
             <div className="flex items-center gap-2">
               <CategoryBadge category={repo.category} categoryGroup={repo.categoryGroup} />
@@ -410,7 +414,11 @@ export function RepoDetailView({ repoId }: RepoDetailViewProps) {
             <p className="text-sm font-medium text-text-tertiary">分析标签</p>
             <div className="mt-2">
               {editing ? (
-                <div className="space-y-2">
+                <fieldset
+                  aria-label="分析标签"
+                  disabled={saving}
+                  className="space-y-2 disabled:opacity-50"
+                >
                   <div className="flex flex-wrap gap-1.5">
                     {editTags.map((tag) => (
                       <span
@@ -420,6 +428,7 @@ export function RepoDetailView({ repoId }: RepoDetailViewProps) {
                         #{tag}
                         <button
                           onClick={() => removeTag(tag)}
+                          aria-label={`删除标签 ${tag}`}
                           className="ml-0.5 text-text-tertiary hover:text-rose-400"
                         >
                           <XIcon size={12} />
@@ -431,9 +440,15 @@ export function RepoDetailView({ repoId }: RepoDetailViewProps) {
                     <input
                       type="text"
                       value={newTag}
+                      aria-label="新标签"
                       onChange={(e) => setNewTag(e.target.value)}
                       onKeyDown={(e) => {
-                        if (e.key === "Enter") {
+                        // Safari may signal the final IME keystroke only with keyCode 229.
+                        if (
+                          e.key === "Enter" &&
+                          !e.nativeEvent.isComposing &&
+                          e.nativeEvent.keyCode !== 229
+                        ) {
                           e.preventDefault();
                           addTag();
                         }
@@ -443,12 +458,13 @@ export function RepoDetailView({ repoId }: RepoDetailViewProps) {
                     />
                     <button
                       onClick={addTag}
+                      aria-label="添加标签"
                       className="rounded-lg border border-border px-2 py-1 text-text-tertiary transition hover:border-accent hover:text-accent"
                     >
                       <PlusIcon size={14} />
                     </button>
                   </div>
-                </div>
+                </fieldset>
               ) : (
                 <TagList tags={repo.tags} />
               )}

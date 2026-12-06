@@ -12,6 +12,7 @@ Use pnpm and Node.js 20 or newer.
 - `pnpm dev` starts the local app at `http://localhost:3000`.
 - `pnpm lint` runs the Next.js ESLint configuration.
 - `pnpm build` performs the production build and catches type/build errors.
+- `pnpm test` runs the PATCH and Chromium editor regression tests against the current production build. Run `pnpm exec playwright install chromium` once and rebuild after source changes.
 - `pnpm start` serves a completed production build.
 - `pnpm prisma:generate` regenerates Prisma Client after schema changes.
 - `pnpm prisma:migrate` creates and applies a development migration.
@@ -25,7 +26,7 @@ Follow the existing ESLint rules and TypeScript strict mode. Use two-space inden
 
 ## Testing Guidelines
 
-No automated test framework is currently configured. For every change, run `pnpm lint` and `pnpm build`, then manually exercise affected pages and API routes. If adding tests, colocate focused `*.test.ts` or `*.test.tsx` files with the module and add the runner command to `package.json` and this guide.
+Run `pnpm lint`, `pnpm build`, and `pnpm test` for changes to the editor or its API. Colocate focused `*.test.ts` files with the route or component. Use in-memory records for PATCH tests and intercept catalog API calls in browser tests.
 
 ## Commit & Pull Request Guidelines
 

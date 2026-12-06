@@ -168,6 +168,10 @@ pnpm prisma:studio
 
 根据仓库主键返回详情数据。
 
+### `PATCH /api/repos/:id`
+
+更新仓库的分组、分类和标签，返回更新后的详情。请求示例见[接口文档](docs/references/api.md#55-patch-apireposid)。
+
 ## 当前状态
 
 当前版本已经完成 MVP 主流程，包括：
