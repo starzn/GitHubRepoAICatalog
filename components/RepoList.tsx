@@ -72,7 +72,7 @@ function GroupSelect({
       </button>
 
       {open && (
-        <div className="absolute left-0 z-50 mt-1.5 w-44 origin-top animate-fade-in rounded-xl border border-border bg-surface-elevated py-1 shadow-xl shadow-black/30 backdrop-blur-sm">
+        <div className="absolute left-0 z-50 mt-1.5 w-44 origin-top animate-fade-in rounded-xl border border-border bg-zinc-900 py-1 shadow-xl shadow-black/30">
           <button
             type="button"
             onClick={() => {
@@ -171,7 +171,7 @@ function CategorySelect({
       </button>
 
       {open && (
-        <div className="absolute left-0 z-50 mt-1.5 w-44 origin-top animate-fade-in rounded-xl border border-border bg-surface-elevated py-1 shadow-xl shadow-black/30 backdrop-blur-sm">
+        <div className="absolute left-0 z-50 mt-1.5 w-44 origin-top animate-fade-in rounded-xl border border-border bg-zinc-900 py-1 shadow-xl shadow-black/30">
           <button
             type="button"
             onClick={() => {

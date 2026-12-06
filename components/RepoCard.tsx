@@ -37,7 +37,7 @@ export function RepoCard({ repo }: RepoCardProps) {
       <div className="mt-4">
         <Link
           href={`/repos/${repo.id}`}
-          className="text-lg font-semibold text-white transition hover:text-accent"
+          className="text-lg font-semibold text-accent transition hover:opacity-80"
         >
           {repo.fullName}
         </Link>
